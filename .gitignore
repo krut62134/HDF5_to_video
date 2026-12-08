@@ -1,0 +1,9 @@
+*.h5
+*.z
+atlas/
+html_ready/
+*_gpu/
+*.png
+*.mp4
+__pycache__/
+*.pyc

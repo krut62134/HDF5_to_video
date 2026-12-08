@@ -1,0 +1,178 @@
+{
+  "holds": [{"sim_t": 0.38719516, "movie_s": 8, "note": "CHANGE 5: 8 s fly-through inserted at sim_t inside file 124; the data on screen just before sim_t is held for those frames"}],
+ "settings": "settings.json",
+ "camera_path": "camera_path.json",
+ "intro": {
+  "grid": true,
+  "grid_px": 1.2,
+  "grid_color": "#dff3ff",
+  "block_line_alpha": 0,
+  "cell_line_alpha": 0,
+  "wire_alpha": 0.35,
+  "wire_behind": 0.15,
+  "wire_colors": [
+   "#ffe14a",
+   "#b59223",
+   "#6e570e",
+   "#6e570e",
+   "#6e570e",
+   "#6e570e"
+  ],
+  "wire_min_px": [
+   20,
+   60
+  ],
+  "wire_mode": "shell",
+  "wire_face_alpha": [0.07, 0.05, 0.035]
+ },
+ "detonations": {
+  "amr_in_file": 115,
+  "amr_in_full_file": 120,
+  "amr_out_file": 153,
+  "amr_out_gone_file": 157,
+  "zoom_out_end_file": 157,
+  "amr_grid": true,
+  "panel_size": 0.78,
+  "panel_gap": 0.02,
+  "panel_left": 0.2
+ },
+ "density_fade": {
+  "enabled": false,
+  "max": 0.95,
+  "back_s": 3,
+  "start_file": 5,
+  "end_file": 13,
+  "back_start_file": 170,
+  "back_end_file": 186
+ },
+ "lrat_fade": {
+  "start_file": 153,
+  "end_file": 157
+ },
+ "opening": {
+  "seconds": 9,
+  "markers": [
+   {"text": ["Core", "(about 10 million times", "denser than our Sun's)"], "radius_km": 403, "angle_deg": -72},
+   {"text": ["Intermediate Layer"], "radius_km": 1479, "angle_deg": -40},
+   {"text": ["Outer Edge"], "radius_km": 1865, "angle_deg": 6}
+  ],
+  "_about": "Frames before the simulation starts (numbered -1, -2, ... back from the movie's frame 0): the movie's first frame, the clock at t = 0, the camera turning into the movie's first camera at the pace it has right after the start, no zoom. markers: a point on the outline of the layer of radius_km (angle_deg from the right, clockwise), a box with the text; they stay where they are."
+ },
+ "ending": {
+  "fade_s": 3,
+  "_about": "Frames after the movie's last (numbered on from it): the last frame fading to black over fade_s seconds. Nothing is rendered for them."
+ },
+ "subtitles": [
+  {"start_s": -9, "end_s": -5, "lines": ["This is a carbon-oxygen white dwarf that has reached very close", "to the Chandrasekhar mass (1.4 Suns)."]},
+  {"start_s": -4.5, "end_s": -0.5, "lines": ["Since then, for centuries, its core has been simmering,"]},
+  {"start_s": 0, "end_s": 2.5, "lines": ["until..."]},
+  {"start_s": 2.5, "end_s": 6, "lines": ["flames of carbon ignite!"]},
+  {"sim_t": 0.100, "for_s": 5, "lines": ["These flame bubbles burn the surroundings subsonically", "as they rise \u2014 the deflagration phase."]},
+  {"sim_t": 0.250, "for_s": 5, "lines": ["The flame keeps folding, and the ratio L/L_CJ (bottom left)", "keeps growing..."]},
+  {"sim_t": 0.380, "for_s": 7, "lines": ["and where it reaches unity at the flame surface,", "the deflagration transitions into a supersonic detonation!"]},
+  {"sim_t": 0.460, "for_s": 7, "lines": ["At around 11,000 km/s, the detonation wave breaks out of the surface", "of the white dwarf, under 150 ms after the transition."]},
+  {"sim_t": 0.600, "for_s": 6, "lines": ["Within the next second, temperatures fall below 10\u2079 K", "and nearly all nuclear burning comes to an end..."]},
+  {"for_s": 7, "lines": ["...leaving a Type Ia supernova!"]}
+ ],
+ "credit": "Patel et al. 2026 \u00b7 doi.org/10.3847/1538-4357/aeb7de",
+ "_credit": "One line, bottom left (where the L/L_CJ key was), slightly grey, 0.7 of the subtitles' size: comes in half way through the last subtitle and stays to the end of the video, fading to black with the picture in the ending.",
+ "rulers": [
+  {"from_t": 0.062, "to_t": 0.083, "km": 32, "at_km": [-3.6, -4.7, 162.2], "text": "32 km"}
+ ],
+ "_rulers": "An upright line of km beside the point at_km of the star (turning with the star) while the file on screen is between from_t and to_t (simulation times), with its text. Only its frames are recomposed.",
+ "clock_fine": {
+  "from_s": 0.380,
+  "to_s": 0.430,
+  "decimals": 5,
+  "pop_s": 0.25,
+  "_about": "While the file on screen is between these simulation times (the slow motion), the clock shows this many decimals instead of 3. The extra decimals come out over the first pop_s seconds of that stretch and go back in over its last pop_s (the box growing and shrinking with them), not all at once. Only the frames in that range are recomposed."
+ },
+ "captions": [],
+ "overlay": {
+  "time": true,
+  "axes": true,
+  "scale": true,
+  "colorbars": true,
+  "lrat_key": true,
+  "lrat_text": "L / L_CJ \u2265 1.0000",
+  "bar_scale": 1.5,
+  "lrat_unblur_file": 38,
+  "bars_in_s": [0, 2.5],
+  "lrat_dim": 0.3,
+  "absent_dim": 0.3,
+  "show_max": true,
+  "_about": "Fixed HUD design. bars_in_s [from, to] (seconds of the movie): the colorbars and the L/L_CJ key are not shown before from (the opening) and come in between them (2.5 s: t = 0.025 s). Top left: log T bar. Top right: log rho bar, same size. Top, a quarter of the way across: the distance bar. Bottom left: the L/L_CJ key (dimmed by lrat_dim before lrat_unblur_file; 38: t = 0.200 s). Both bars as the settings give them: colorbar_min..colorbar_max (unless temp_bar_min_log / temp_bar_max_log / dens_bar_min_log / dens_bar_max_log here set a bound, in log10), a tab at every layer value in its custom_stops colour (greyed by absent_dim where the frame's data does not reach it), the whole colormap behind them as a strip at bar_strip_alpha (0.4; half that where the data does not reach), and the frame's maximum as a line with its value, anywhere up to the bar's top (only the bar's ends clamp it; the bar runs bar_headroom, default 0.06 of its length, above colorbar_max in the top layer's colour); value labels spread so none overlap. Each bar: title, units under it, 'max' under them, all in log10. The distance bar: 100, 500, 1000, 3000, 5000, 10000 or 20000 km, the longest that fits a fifth of the frame. Subtitles (\"subtitles\": start_s, end_s in seconds of the movie, negative in the opening, or sim_t, for_s; lines, _CJ in one: a subscript): bottom centre. Bottom right: time box, xyz axes centred above it, captions above those."
+ },
+ "snapshots": [
+  {
+   "name": "first",
+   "frame": 0
+  },
+  {
+   "name": "fade_start",
+   "at": "density_fade.start_file"
+  },
+  {
+   "name": "fade_full",
+   "at": "density_fade.end_file"
+  },
+  {
+   "name": "amr_in_start",
+   "at": "detonations.amr_in_file"
+  },
+  {
+   "name": "amr_in_full",
+   "at": "detonations.amr_in_full_file"
+  },
+  {
+   "name": "amr_out_start",
+   "at": "detonations.amr_out_file"
+  },
+  {
+   "name": "amr_out_gone",
+   "at": "detonations.amr_out_gone_file"
+  },
+  {
+   "name": "center_start",
+   "at": "camera_center.start_file"
+  },
+  {
+   "name": "center_full",
+   "at": "camera_center.in_file"
+  },
+  {
+   "name": "center_hold_end",
+   "at": "camera_center.hold_end_file"
+  },
+  {
+   "name": "center_back",
+   "at": "camera_center.out_end_file"
+  },
+  {
+   "name": "file_250",
+   "file": 250
+  },
+  {
+   "name": "file_350",
+   "file": 350
+  },
+  {
+   "name": "last",
+   "frame": -1
+  }
+ ],
+ "camera_center": {
+  "enabled": true,
+  "start_file": 152,
+  "in_file": 156,
+  "hold_end_file": 170,
+  "out_end_file": 186,
+  "look_at": [
+   0,
+   0,
+   0
+  ],
+  "burn_T": 1000000000.0,
+  "margin": 1.15
+ }
+}
